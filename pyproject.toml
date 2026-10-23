@@ -1,0 +1,22 @@
+[project]
+name = "piebank"
+version = "0.1.0"
+description = "Web application for online banking"
+readme = "README.md"
+authors = [
+    { name = "Oleksii Brykin", email = "oleksii.brykin@student.tuke.sk" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi-users[sqlalchemy]>=15.0.5",
+    "fastapi[standard]>=0.143.0",
+    "passlib[bcrypt]>=1.7.4",
+    "python-dotenv>=1.2.4",
+    "python-jose[cryptography]>=3.5.0",
+    "python-multipart>=0.0.32",
+    "uvicorn>=0.54.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"

@@ -1,0 +1,28 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--bar) + 22px);
+    scrollbar-gutter: stable
+}
+
+body {
+    margin: 0
+}
+
+img {
+    max-width: 100%;
+    display: block
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit
+}

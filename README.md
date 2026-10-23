@@ -1,7 +1,7 @@
 # Semestrálny projekt - Programovanie v Pythone
 
-**Študent:** Meno Priezvisko  
-**Názov projektu:** Doplňte názov projektu
+**Študent:** Oleksii Brykin  
+**Názov projektu:** PieBank
 
 Podrobné a aktuálne znenie zadania je na stránke predmetu:  
 https://marek-horvath.github.io/python/projekt/
@@ -98,6 +98,8 @@ Doplňte 2-4 vety: čo projekt rieši, pre koho je určený a aký je jeho hlavn
 ```bash
 # Doplňte presné príkazy potrebné na vytvorenie prostredia,
 # inštaláciu dependencies a spustenie projektu.
+uv sync
+uv run src/piebank/main.py
 ```
 
 ## Základné použitie
@@ -105,5 +107,14 @@ Doplňte 2-4 vety: čo projekt rieši, pre koho je určený a aký je jeho hlavn
 Stručne opíšte hlavný používateľský scenár alebo uveďte konkrétny príklad spustenia.
 
 ## Zdroje a použité nástroje
+
+https://www.geeksforgeeks.org/python/fastapi-tutorial/
+https://youtube.com/playlist?list=PL-osiE80TeTsak-c-QsVeg0YYG_0TeyXI&si
+https://fastapi.tiangolo.com/
+https://fastapi.tiangolo.com/tutorial/frontend/
+https://fastapi.tiangolo.com/advanced/custom-response/
+https://templatemo.com/tm-633-celadon
+https://youtu.be/SR5NYCdzKkc?si
+https://youtu.be/0A_GCXBCNUQ
 
 Uveďte dokumentáciu, datasety, tutoriály, externé zdroje a AI nástroje, ktoré ste pri projekte použili.
