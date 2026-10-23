@@ -96,10 +96,8 @@ Doplňte 2-4 vety: čo projekt rieši, pre koho je určený a aký je jeho hlavn
 ## Inštalácia a spustenie
 
 ```bash
-# Doplňte presné príkazy potrebné na vytvorenie prostredia,
-# inštaláciu dependencies a spustenie projektu.
 uv sync
-uv run src/piebank/main.py
+uv run src/piebank/entrypoint.py
 ```
 
 ## Základné použitie
