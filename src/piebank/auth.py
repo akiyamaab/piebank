@@ -30,6 +30,9 @@ db_dependency = Annotated[Session, Depends(get_db)]
 
 @auth.post("/", status_code=status.HTTP_201_CREATED)
 async def create_user(db: db_dependency, create_user_request: CreateUserRequest):
+	existing_user = db.query(Users).filter(Users.username == create_user_request.username).first()
+	if existing_user is not None:
+		raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail='User already exists')
 	create_user_model = Users(
 		username=create_user_request.username,
 		hashed_password=bcrypt.hashpw(create_user_request.password.encode("utf-8"), bcrypt.gensalt())
