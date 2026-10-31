@@ -4,8 +4,10 @@ from db import engine, SessionLocal
 from typing import Annotated
 from sqlalchemy.orm import Session
 import auth
+from models import Users
 from auth import get_current_user
-from db import get_db
+from db import get_db 
+from schemas import TransferRequest
 
 app = FastAPI()
 app.include_router(auth.auth)
@@ -21,3 +23,25 @@ async def user(user: user_dependency, db: db_dependency):
 	if user is None:
 		raise HTTPException(status_code=401, detail='Failed')
 	return {"User": user}
+
+@app.post("/transfer")
+async def transfer(user: user_dependency, db: db_dependency, request: TransferRequest):
+	if request.amount <= 0:
+		raise HTTPException(status_code=400, detail='Amount must be greater than 0')
+	if request.recipient_username == user["username"]:
+		raise HTTPException(status_code=409, detail='You cannot send money to yourself')
+	recipient = db.query(Users).filter(Users.username == request.recipient_username).first()
+	if recipient is None:
+		raise HTTPException(status_code=404, detail='User not found')
+	sender = db.query(Users).filter(Users.username == user["username"]).first()
+	if sender is None:
+		raise HTTPException(status_code=401, detail='Could not validate user')
+	if sender.balance < request.amount:
+		raise HTTPException(status_code=400, detail='You don’t have enough money')
+		
+	sender.balance -= request.amount
+	recipient.balance += request.amount
+	
+	db.commit()
+	
+	return {"new balance": sender.balance}

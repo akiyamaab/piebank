@@ -8,3 +8,6 @@ class Token(BaseModel):
 	access_token: str
 	token_type: str
 	
+class TransferRequest(BaseModel):
+	recipient_username: str
+	amount: int
