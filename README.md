@@ -94,12 +94,18 @@ Banková aplikácia PieBank umožňuje používateľom jednoducho posielať peni
 3. **Frontend HTML:** Používa sa na vytvorenie prehľadného používateľského rozhrania pre používateľov aplikácie, funguje prostredníctvom Jinja2.
 
 ## Inštalácia a spustenie
+Na spustenie je potrebné:
+
+- Python 3.14+
+- uv
 
 ```bash
 uv sync
-cp .env.example .envd
+cp .env.example .env
 uv run src/piebank/entrypoint.py
 ```
+
+- Hodnotu SECRET_KEY v súbore .env je potrebné nahradiť vlastnou.
 
 ## Základné použitie
 
@@ -108,12 +114,11 @@ Používateľ navštívi webovú stránku aplikácie a zaregistruje sa. Po regis
 ## Zdroje a použité nástroje
 
 https://www.geeksforgeeks.org/python/fastapi-tutorial/
-https://youtube.com/playlist?list=PL-osiE80TeTsak-c-QsVeg0YYG_0TeyXI&si
+https://youtube.com/playlist?list=PL-osiE80TeTsak-c-QsVeg0YYG_0TeyXI
 https://fastapi.tiangolo.com/
 https://fastapi.tiangolo.com/advanced/custom-response/
-https://youtu.be/SR5NYCdzKkc?si
+https://youtu.be/SR5NYCdzKkc
 https://youtu.be/0A_GCXBCNUQ
 https://docs.sqlalchemy.org
 
-
-Uveďte dokumentáciu, datasety, tutoriály, externé zdroje a AI nástroje, ktoré ste pri projekte použili.
+Claude - code review
