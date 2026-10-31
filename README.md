@@ -73,7 +73,7 @@ Odovzdaný projekt môže byť použitý na pedagogický alebo vedecký výskum.
 
 ### Krátky popis
 
-Doplňte 2-4 vety: čo projekt rieši, pre koho je určený a aký je jeho hlavný cieľ.
+Banková aplikácia PieBank umožňuje používateľom jednoducho posielať peniaze jeden druhému. Stačí len zadať username príjemcu, uviesť sumu a odoslať, a virtuálne peniaze budú u neho. Nie je potrebné si pamätať čísla účtov a kariet, stačí len username.
 
 ### Aktuálna funkcionalita
 
@@ -97,6 +97,7 @@ Doplňte 2-4 vety: čo projekt rieši, pre koho je určený a aký je jeho hlavn
 
 ```bash
 uv sync
+cp .env.example .envd
 uv run src/piebank/entrypoint.py
 ```
 
