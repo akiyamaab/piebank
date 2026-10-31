@@ -79,13 +79,18 @@ Banková aplikácia PieBank umožňuje používateľom jednoducho posielať peni
 
 - Spustenie servera, vytvorenie databázy;
 - Vytvorenie používateľského účtu;
+  - Účet sa vytvára so začiatočným zostatkom 100 € a je vyjadrený v centoch (10 000)
 - Prihlásenie do používateľského účtu.
+- Možnosť posielať a prijímať peniaze podľa username príjemcu.
+- Ošetrenie chýb pri registrácii (duplicitné meno);
+- Ošetrenie chýb pri prevode (nedostatok prostriedkov, neexistujúci príjemca, prevod sám sebe)
 
 ### Plánovaná funkcionalita
 
 - Frontend (registračná stránka, hlavná stránka);
-- Zriadenie bankového účtu;
-- Možnosť posielať a prijímať peniaze.
+- Overenie registračných údajov
+- Endpoint 'Môj zostatok' 
+- Testy pre celý backend
 
 ### Použité technologické oblasti
 
