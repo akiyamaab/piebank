@@ -77,21 +77,21 @@ Doplňte 2-4 vety: čo projekt rieši, pre koho je určený a aký je jeho hlavn
 
 ### Aktuálna funkcionalita
 
-- doplňte;
-- doplňte;
-- doplňte.
+- Spustenie servera, vytvorenie databázy;
+- Vytvorenie používateľského účtu;
+- Prihlásenie do používateľského účtu.
 
 ### Plánovaná funkcionalita
 
-- doplňte;
-- doplňte;
-- doplňte.
+- Frontend (registračná stránka, hlavná stránka);
+- Zriadenie bankového účtu;
+- Možnosť posielať a prijímať peniaze.
 
 ### Použité technologické oblasti
 
-1. **Oblasť:** stručne vysvetlite jej použitie v projekte.
-2. **Oblasť:** stručne vysvetlite jej použitie v projekte.
-3. **Oblasť:** stručne vysvetlite jej použitie v projekte.
+1. **Backend FastAPI:** FastAPI je hlavnou súčasťou projektu a slúži ako server na spracovanie akcií v programe.
+2. **Databáza SQLite:** Slúži na ukladanie používateľských účtov a ich bankových účtov, funguje s pomocou frameworku SQLAlchemy.
+3. **Frontend HTML:** Používa sa na vytvorenie prehľadného používateľského rozhrania pre používateľov aplikácie, funguje prostredníctvom Jinja2.
 
 ## Inštalácia a spustenie
 
@@ -102,17 +102,17 @@ uv run src/piebank/entrypoint.py
 
 ## Základné použitie
 
-Stručne opíšte hlavný používateľský scenár alebo uveďte konkrétny príklad spustenia.
+Používateľ navštívi webovú stránku aplikácie a zaregistruje sa. Po registrácii automaticky získa virtuálny bankový účet. Následne môže posielať peniaze na účty iných používateľov a prijímať peniaze od iných používateľov na svoj účet.
 
 ## Zdroje a použité nástroje
 
 https://www.geeksforgeeks.org/python/fastapi-tutorial/
 https://youtube.com/playlist?list=PL-osiE80TeTsak-c-QsVeg0YYG_0TeyXI&si
 https://fastapi.tiangolo.com/
-https://fastapi.tiangolo.com/tutorial/frontend/
 https://fastapi.tiangolo.com/advanced/custom-response/
-https://templatemo.com/tm-633-celadon
 https://youtu.be/SR5NYCdzKkc?si
 https://youtu.be/0A_GCXBCNUQ
+https://docs.sqlalchemy.org
+
 
 Uveďte dokumentáciu, datasety, tutoriály, externé zdroje a AI nástroje, ktoré ste pri projekte použili.

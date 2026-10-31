@@ -8,7 +8,7 @@ from auth import get_current_user
 from db import get_db
 
 app = FastAPI()
-app.include_router(auth.router)
+app.include_router(auth.auth)
 
 models.Base.metadata.create_all(bind=engine)
 

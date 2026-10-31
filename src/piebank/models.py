@@ -1,6 +1,7 @@
 from db import Base
 from sqlalchemy import Column, Integer, String
 
+
 class Users(Base):
 	__tablename__ = "users"
 	
