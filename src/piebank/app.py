@@ -45,3 +45,8 @@ async def transfer(user: user_dependency, db: db_dependency, request: TransferRe
 	db.commit()
 	
 	return {"new balance": sender.balance}
+
+@app.get("/balance")
+async def balance(user: user_dependency, db: db_dependency):
+	a_user = db.query(Users).filter(Users.username == user["username"]).first()
+	return {"balance": a_user.balance}
