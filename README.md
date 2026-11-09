@@ -84,12 +84,12 @@ Banková aplikácia PieBank umožňuje používateľom jednoducho posielať peni
 - Možnosť posielať a prijímať peniaze podľa username príjemcu.
 - Ošetrenie chýb pri registrácii (duplicitné meno);
 - Ošetrenie chýb pri prevode (nedostatok prostriedkov, neexistujúci príjemca, prevod sám sebe)
+- Endpoint 'Môj zostatok' 
+- Overenie registračných údajov
 
 ### Plánovaná funkcionalita
 
 - Frontend (registračná stránka, hlavná stránka);
-- Overenie registračných údajov
-- Endpoint 'Môj zostatok' 
 - Testy pre celý backend
 
 ### Použité technologické oblasti
