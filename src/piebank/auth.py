@@ -1,7 +1,8 @@
-from datetime import timedelta, datetime
+from datetime import timedelta, datetime, timezone
 from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
 from starlette import status
 from models import Users
 import bcrypt
@@ -21,6 +22,8 @@ auth = APIRouter(
 )
 
 SECRET_KEY = os.getenv('SECRET_KEY')
+if not SECRET_KEY:
+	raise RuntimeError("SECRET_KEY is not set in .env")
 ALGORITHM = 'HS256'
 
 oauth2_bearer = OAuth2PasswordBearer(tokenUrl='auth/token')
@@ -52,8 +55,12 @@ def create_user(db: db_dependency, create_user_request: CreateUserRequest):
 		username=create_user_request.username,
 		hashed_password=bcrypt.hashpw(create_user_request.password.encode("utf-8"), bcrypt.gensalt())
 	)
-	db.add(create_user_model)
-	db.commit()
+	try:
+		db.add(create_user_model)
+		db.commit()
+	except IntegrityError:
+		db.rollback()
+		raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail='User already exists')
 	
 @auth.post("/token", response_model=Token)
 def login_for_access_token(form_data: Annotated[OAuth2PasswordRequestForm, Depends()], db: db_dependency):
