@@ -30,7 +30,11 @@ user_dependency = Annotated[dict, Depends(get_current_user)]
 async def user(user: user_dependency, db: db_dependency, request: Request):
 	if user is None:
 		raise HTTPException(status_code=401, detail='Failed')
-	return public.TemplateResponse(request, "home.html")
+	a_user = db.query(Users).filter(Users.username == user["username"]).first()
+	cent = a_user.balance
+	euro = cent / 100
+	
+	return public.TemplateResponse(request, "home.html", context={"euro": euro, "username": user["username"]})
 
 @app.post("/transfer")
 async def transfer(user: user_dependency, db: db_dependency, request: TransferRequest):
