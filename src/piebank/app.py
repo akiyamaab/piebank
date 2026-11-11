@@ -1,4 +1,6 @@
-from fastapi import FastAPI, status, Depends, HTTPException
+from fastapi import FastAPI, status, Depends, HTTPException, Request
+from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
 import models
 from db import engine, SessionLocal
 from typing import Annotated
@@ -8,9 +10,15 @@ from models import Users
 from auth import get_current_user
 from db import get_db 
 from schemas import TransferRequest
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parents[2]
 
 app = FastAPI()
 app.include_router(auth.auth)
+
+app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
+public = Jinja2Templates(directory=BASE_DIR / "public")
 
 models.Base.metadata.create_all(bind=engine)
 
@@ -19,13 +27,14 @@ db_dependency = Annotated[Session, Depends(get_db)]
 user_dependency = Annotated[dict, Depends(get_current_user)]
 
 @app.get("/", status_code=status.HTTP_200_OK)
-async def user(user: user_dependency, db: db_dependency):
+async def user(user: user_dependency, db: db_dependency, request: Request):
 	if user is None:
 		raise HTTPException(status_code=401, detail='Failed')
-	return {"User": user}
+	return public.TemplateResponse(request, "home.html")
 
 @app.post("/transfer")
 async def transfer(user: user_dependency, db: db_dependency, request: TransferRequest):
+	user["username"] = user["username"].lower()
 	if request.amount <= 0:
 		raise HTTPException(status_code=400, detail='Amount must be greater than 0')
 	if request.recipient_username == user["username"]:
@@ -50,3 +59,11 @@ async def transfer(user: user_dependency, db: db_dependency, request: TransferRe
 async def balance(user: user_dependency, db: db_dependency):
 	a_user = db.query(Users).filter(Users.username == user["username"]).first()
 	return {"balance": a_user.balance}
+
+@app.get("/login", include_in_schema=False)
+async def login(request: Request):
+	return public.TemplateResponse(request, "login.html")
+
+@app.get("/register", include_in_schema=False)
+async def register(request: Request):
+	return public.TemplateResponse(request, "register.html")
