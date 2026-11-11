@@ -91,6 +91,7 @@ Banková aplikácia PieBank umožňuje používateľom jednoducho posielať peni
 
 - Frontend (registračná stránka, hlavná stránka);
 - Testy pre celý backend
+- Databáza transakcií
 
 ### Použité technologické oblasti
 
@@ -125,5 +126,6 @@ https://fastapi.tiangolo.com/advanced/custom-response/
 https://youtu.be/SR5NYCdzKkc
 https://youtu.be/0A_GCXBCNUQ
 https://docs.sqlalchemy.org
+https://youtu.be/wZGCbNpaJK4
 
 Claude - code review
