@@ -1,6 +1,6 @@
 from datetime import timedelta, datetime, timezone
 from typing import Annotated
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response, Cookie
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from starlette import status
@@ -26,7 +26,7 @@ if not SECRET_KEY:
 	raise RuntimeError("SECRET_KEY is not set in .env")
 ALGORITHM = 'HS256'
 
-oauth2_bearer = OAuth2PasswordBearer(tokenUrl='auth/token')
+oauth2_bearer = OAuth2PasswordBearer(tokenUrl='auth/token', auto_error=False)
 	
 
 db_dependency = Annotated[Session, Depends(get_db)]
@@ -63,11 +63,23 @@ def create_user(db: db_dependency, create_user_request: CreateUserRequest):
 		raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail='User already exists')
 	
 @auth.post("/token", response_model=Token)
-def login_for_access_token(form_data: Annotated[OAuth2PasswordRequestForm, Depends()], db: db_dependency):
+def login_for_access_token(
+	form_data: Annotated[OAuth2PasswordRequestForm, Depends()], 
+	db: db_dependency,
+	response: Response,
+):
 	user = authenticate_user(form_data.username.lower(), form_data.password, db)
 	if not user:
 		raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='wrong username or password.')
 	token = create_access_token(user.username, user.id, timedelta(minutes=20))
+	
+	response.set_cookie(
+			"access_token",
+			token,
+			max_age=20 * 60,
+			httponly=True,
+			samesite="lax",
+		)
 	
 	return {'access_token': token, 'token_type': 'bearer'}
 	
@@ -88,7 +100,13 @@ def create_access_token(username: str, user_id: int, expires_delta: timedelta):
 	encode.update({'exp': expires})
 	return jwt.encode(encode, SECRET_KEY, algorithm=ALGORITHM)
 
-async def get_current_user(token: Annotated[str, Depends(oauth2_bearer)]):
+async def get_current_user(
+	header_token: Annotated[str | None, Depends(oauth2_bearer)], 
+	access_token: Annotated[str | None, Cookie()] = None,
+):
+	token = header_token or access_token
+	if token is None:
+		raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='not authenticated.')
 	try:
 		payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
 		username: str = payload.get('sub')
