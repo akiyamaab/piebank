@@ -1,13 +1,14 @@
 from fastapi import FastAPI, status, Depends, HTTPException, Request
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import RedirectResponse
 import models
 from db import engine, SessionLocal
 from typing import Annotated
 from sqlalchemy.orm import Session
 import auth
 from models import Users
-from auth import get_current_user
+from auth import get_current_user, get_current_user_or_none
 from db import get_db 
 from schemas import TransferRequest
 from pathlib import Path
@@ -25,16 +26,18 @@ models.Base.metadata.create_all(bind=engine)
 		
 db_dependency = Annotated[Session, Depends(get_db)]
 user_dependency = Annotated[dict, Depends(get_current_user)]
+user_dependency_or_none = Annotated[dict | None, Depends(get_current_user_or_none)]
+
 
 @app.get("/", status_code=status.HTTP_200_OK)
-async def user(user: user_dependency, db: db_dependency, request: Request):
+async def user(user: user_dependency_or_none, db: db_dependency, request: Request):
 	if user is None:
-		raise HTTPException(status_code=401, detail='Failed')
+		return RedirectResponse(url="/login", status_code=303)
 	a_user = db.query(Users).filter(Users.username == user["username"]).first()
 	cent = a_user.balance
 	euro = cent / 100
 	
-	return public.TemplateResponse(request, "home.html", context={"euro": euro, "username": user["username"]})
+	return public.TemplateResponse(request, "home.html", context={"euro": f"{euro:.2f}", "username": user["username"]})
 
 @app.post("/transfer")
 async def transfer(user: user_dependency, db: db_dependency, request: TransferRequest):

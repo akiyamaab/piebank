@@ -1,6 +1,7 @@
 from datetime import timedelta, datetime, timezone
 from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Response, Cookie
+from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from starlette import status
@@ -117,6 +118,16 @@ async def get_current_user(
 	except JWTError:
 		raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='could not validate user.')
 		
+async def get_current_user_or_none(
+	header_token: Annotated[str | None, Depends(oauth2_bearer)], 
+	access_token: Annotated[str | None, Cookie()] = None,
+):
+	try:
+		user = await get_current_user(header_token, access_token)
+	except HTTPException:
+		return None
+	return user
+	
 def check_password_strength(password):
 	error = HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='Password must contain at least one uppercase and lowercase letter, number and special character.')
 	upper = 0
