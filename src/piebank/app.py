@@ -12,8 +12,7 @@ from auth import get_current_user, get_current_user_or_none
 from db import get_db 
 from schemas import TransferRequest
 from pathlib import Path
-
-BASE_DIR = Path(__file__).resolve().parents[2]
+from config import BASE_DIR
 
 app = FastAPI()
 app.include_router(auth.auth)

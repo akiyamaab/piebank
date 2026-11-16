@@ -11,21 +11,13 @@ from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from jose import jwt, JWTError
 from db import get_db
 from schemas import Token, CreateUserRequest
-from dotenv import load_dotenv
-import os
+from config import SECRET_KEY, ALGORITHM
 import re
-
-load_dotenv('.env')
 
 auth = APIRouter(
 	prefix='/auth',
 	tags=['auth']
 )
-
-SECRET_KEY = os.getenv('SECRET_KEY')
-if not SECRET_KEY:
-	raise RuntimeError("SECRET_KEY is not set in .env")
-ALGORITHM = 'HS256'
 
 oauth2_bearer = OAuth2PasswordBearer(tokenUrl='auth/token', auto_error=False)
 	
