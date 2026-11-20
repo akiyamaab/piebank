@@ -67,7 +67,7 @@
 		const formData = new FormData(sendForm);
 		const body = {
 			recipient_username: document.getElementById('username').value,
-			amount: Number(document.getElementById('amount').value) * 100,
+			amount: Math.round(Number(document.getElementById('amount').value) * 100),
 		};
 		
 		try {
