@@ -127,5 +127,6 @@ https://youtu.be/SR5NYCdzKkc
 https://youtu.be/0A_GCXBCNUQ
 https://docs.sqlalchemy.org
 https://youtu.be/wZGCbNpaJK4
+https://www.figma.com
 
 Claude - code review
