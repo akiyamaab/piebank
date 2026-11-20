@@ -41,6 +41,7 @@ async def user(user: user_dependency_or_none, db: db_dependency, request: Reques
 @app.post("/transfer")
 async def transfer(user: user_dependency, db: db_dependency, request: TransferRequest):
 	user["username"] = user["username"].lower()
+	request.recipient_username = request.recipient_username.lower()
 	if request.amount <= 0:
 		raise HTTPException(status_code=400, detail='Amount must be greater than 0')
 	if request.recipient_username == user["username"]:
