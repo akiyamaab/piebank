@@ -1,3 +1,6 @@
+* {
+	box-sizing: border-box;
+}
 body {
 	font-family: Arial, Helvetica, sans-serif;
 	background: #F2F2F2;
@@ -6,6 +9,119 @@ body {
 	align-items: center;
 	height: 100vh;
 }
+
+
+.card {
+	font-family: 'Inter';
+	font-style: normal;
+	text-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
+	box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
+	background: #D9D9D9;
+	padding: 12px;
+	border-radius: 24px;
+	width: 600px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+
+.header {
+	box-shadow: inset 0px 0px 4px rgba(0, 0, 0, 0.25);
+	background: #F2F2F2;
+	padding: 12px;
+	border-radius: 14px;
+}
+
+.bottom {
+	display: flex;
+	justify-content: space-between;
+	
+}
+
+.sidebar {
+	display: flex;
+	flex-direction: column;	
+	gap: 8px;
+}
+.sidebar button {
+	box-shadow: inset 0px 0px 4px rgba(0, 0, 0, 0.25);
+	width: 70px;
+	height: 70px;
+	background: #F2F2F2;
+	border: none;
+	border-radius: 15px;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+.sidebar img {
+	width: 38px;
+	height: 38px;
+}
+.sidebar button:hover {
+	background: #E1E1E1;
+	box-shadow: inset 0px 0px 7.4px rgba(0, 0, 0, 0.25);
+}
+
+
+
+.username-row,
+.amount-row {
+	box-shadow: inset 0px 0px 4px rgba(0, 0, 0, 0.25);
+	display: flex;
+	align-items: center;
+	background: #F2F2F2;
+	border-radius: 56px;
+	padding: 14px 16px;
+}
+
+.amount-row span {
+	padding: 0 16px;
+	border-left: 1px solid #888;
+	color: #666;
+}
+
+
+.username-row input,
+.amount-row input {
+	background: transparent;
+	border: none;
+	flex: 1;
+	outline: none;
+}
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+.send-box button {
+	font-family: 'Inter';
+	font-style: normal;
+	text-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
+	box-shadow: inset 0px 0px 4px rgba(0, 0, 0, 0.25);
+	width: 50%;
+	padding: 10px;
+	background: white;
+	color: black;
+	border: none;
+	border-radius: 56px;
+	cursor: pointer;
+	font-size: 14px;
+	transition: all 0.2s;
+}
+
+.send-box button:hover {
+	background: #E1E1E1;
+	box-shadow: inset 0px 0px 7.4px rgba(0, 0, 0, 0.25);
+}
+
+#sendForm {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
 
 .login-box{
 	background: #D1D1D1;
@@ -41,7 +157,7 @@ body {
 }
 
 .login-box button:hover {
-	background: #C4C4C4;
+	background: #E1E1E1;
 }
 
 .message {
@@ -50,3 +166,9 @@ body {
 	font-size: 14px;
 	
 }
+
+
+.send-box h2 {
+	margin-bottom: 0px;
+}
+
