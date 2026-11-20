@@ -42,6 +42,21 @@
 {% endblock content %}
 {% block scripts %}
 <script type="module">
+	const logoutBtn = document.getElementById('logoutBtn');
+	
+	logoutBtn.addEventListener('click', async () => {
+		try {
+			const response = await fetch('/auth/logout', { method: 'POST' });
+			localStorage.removeItem('access_token');
+			if (response.ok) {
+				window.location.href = '/login';
+			}
+		} catch (error) {
+			console.log(error)
+		}
+		
+	});
+	
 	import { getErrorMessage } from '/static/js/utils.js';
 	
 	const sendForm = document.getElementById('sendForm');

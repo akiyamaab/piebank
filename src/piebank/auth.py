@@ -76,7 +76,10 @@ def login_for_access_token(
 	
 	return {'access_token': token, 'token_type': 'bearer'}
 	
-	
+@auth.post("/logout", status_code=status.HTTP_200_OK)
+def logout(response: Response):
+	response.delete_cookie("access_token")
+	return {"detail": "logged out"}
 	
 	
 def authenticate_user(username: str, password: str, db):
