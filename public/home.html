@@ -7,7 +7,7 @@
 		<h1>PieBank</h1>
 		<p>@{{ username }}</p>
 		<p>Available Balance</p>
-		<p>&euro; {{ euro }}</p>
+		<p id="bal">&euro; {{ euro }} </p>
 	</div>
 		
 	<div class="bottom">
@@ -41,6 +41,35 @@
 </div>
 {% endblock content %}
 {% block scripts %}
+<script>
+	setInterval(() => {
+		let balanceserver;
+		
+		async function getBalance() {
+			const response = await fetch('/balance');
+			
+			const data = await response.json();
+			
+			balanceserver = data.balance;
+		}
+		
+		let _ = document.getElementById('bal').textContent;
+		__ = _.split(" ");
+		let ___ = __[1];
+		let balance = +___ * 100
+		
+		getBalance().then(() => {
+			if (balanceserver != balance) {
+				let balf = `€ ${(balanceserver / 100).toFixed(2)}`;
+				document.getElementById('bal').textContent = balf;
+			}
+		});
+	}, 5000);
+	
+	
+
+	
+</script>
 <script type="module">
 	const logoutBtn = document.getElementById('logoutBtn');
 	
