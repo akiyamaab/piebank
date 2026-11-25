@@ -48,6 +48,11 @@
 		async function getBalance() {
 			const response = await fetch('/balance');
 			
+			if (response.status === 401) {
+				location.replace('/login');
+				return;
+			}
+			
 			const data = await response.json();
 			
 			balanceserver = data.balance;
@@ -65,10 +70,6 @@
 			}
 		});
 	}, 5000);
-	
-	
-
-	
 </script>
 <script type="module">
 	const logoutBtn = document.getElementById('logoutBtn');
