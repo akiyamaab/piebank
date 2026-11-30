@@ -27,7 +27,7 @@ db_dependency = Annotated[Session, Depends(get_db)]
 @auth.post("/", status_code=status.HTTP_201_CREATED)
 def create_user(db: db_dependency, create_user_request: CreateUserRequest):
 	create_user_request.username = create_user_request.username.lower() # convert username to lowercase 
-	pas = re.compile(r'[a-zA-Z0-9()$%_/.]+')
+	pas = re.compile(r'[a-zA-Z0-9()$%_/.-]+')
 	usr = re.compile(r'[a-z0-9_.]+')
 	
 	if len(create_user_request.username) < 3 or len(create_user_request.username) > 15:
@@ -39,7 +39,7 @@ def create_user(db: db_dependency, create_user_request: CreateUserRequest):
 		raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail='User already exists')
 		
 	if not pas.fullmatch(create_user_request.password):
-		raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='Password must contain only letters, numbers and special characters ().$%_/')
+		raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='Password must contain only letters, numbers and special characters ().$%_/-')
 	if len(create_user_request.password) < 8 or len(create_user_request.password) > 24:
 		raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='Passwords must be between 8-24 characters')
 	check_password_strength(create_user_request.password)
