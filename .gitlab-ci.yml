@@ -1,0 +1,21 @@
+stages:
+  - test
+
+test:
+  stage: test
+  image: ghcr.io/astral-sh/uv:python3.14-bookworm
+  variables:
+    UV_CACHE_DIR: .uv-cache
+  cache:
+    key:
+      files:
+        - uv.lock
+    paths:
+      - .uv-cache
+  script:
+    - uv sync --frozen
+    - uv run pytest --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
