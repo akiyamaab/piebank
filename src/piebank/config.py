@@ -15,3 +15,6 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 if not SECRET_KEY:
 	raise RuntimeError("SECRET_KEY is not set in .env")
 ALGORITHM = 'HS256'
+
+#
+INITIAL_BALANCE = 10000
