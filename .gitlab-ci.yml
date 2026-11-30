@@ -7,6 +7,13 @@ test:
   variables:
     UV_CACHE_DIR: .uv-cache
     SECRET_KEY: "secretkeysecretkeysecretkey"
+  rules:
+    - changes:
+      - src/**/*
+      - tests/**/*
+      - pyproject.toml
+      - uv.lock
+      - .gitlab-ci.yml
   cache:
     key:
       files:
