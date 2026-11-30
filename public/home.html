@@ -5,7 +5,7 @@
 <div class="card">
 	<div class="header">
 		<h1>PieBank</h1>
-		<p>@{{ username }}</p>
+		<p id="user">@{{ username }}</p>
 		<p>Available Balance</p>
 		<p id="bal">&euro; {{ euro }} </p>
 	</div>
@@ -42,7 +42,8 @@
 {% endblock content %}
 {% block scripts %}
 <script>
-	let balElement = document.getElementById('bal')
+	const balElement = document.getElementById('bal')
+	const userElement = document.getElementById('user')
 	
 	async function refreshBalance() {
 		if (document.hidden) return;
@@ -54,6 +55,10 @@
 			}
 			if (!response.ok) return;
 			const data = await response.json();
+			if (data.username != userElement.textContent.substr(1)) {
+				location.reload();
+				return;
+			}
 			balElement.textContent = `€ ${(data.balance / 100).toFixed(2)}`;
 		} catch (e) {
 			console.log(e)

@@ -65,7 +65,7 @@ async def transfer(user: user_dependency, db: db_dependency, request: TransferRe
 @app.get("/balance")
 async def balance(user: user_dependency, db: db_dependency):
 	a_user = db.query(Users).filter(Users.username == user["username"]).first()
-	return {"balance": a_user.balance}
+	return {"balance": a_user.balance, "username": a_user.username}
 
 @app.get("/login", include_in_schema=False)
 async def login(request: Request):
