@@ -42,34 +42,25 @@
 {% endblock content %}
 {% block scripts %}
 <script>
-	setInterval(() => {
-		let balanceserver;
-		
-		async function getBalance() {
+	let balElement = document.getElementById('bal')
+	
+	async function refreshBalance() {
+		if (document.hidden) return;
+		try {
 			const response = await fetch('/balance');
-			
 			if (response.status === 401) {
 				location.replace('/login');
 				return;
 			}
-			
+			if (!response.ok) return;
 			const data = await response.json();
-			
-			balanceserver = data.balance;
+			balElement.textContent = `€ ${(data.balance / 100).toFixed(2)}`;
+		} catch (e) {
+			console.log(e)
 		}
-		
-		let _ = document.getElementById('bal').textContent;
-		__ = _.split(" ");
-		let ___ = __[1];
-		let balance = +___ * 100
-		
-		getBalance().then(() => {
-			if (balanceserver != balance) {
-				let balf = `€ ${(balanceserver / 100).toFixed(2)}`;
-				document.getElementById('bal').textContent = balf;
-			}
-		});
-	}, 5000);
+	}
+	
+	setInterval(refreshBalance, 5000);
 </script>
 <script type="module">
 	const logoutBtn = document.getElementById('logoutBtn');
