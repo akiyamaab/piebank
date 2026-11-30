@@ -86,11 +86,11 @@ Banková aplikácia PieBank umožňuje používateľom jednoducho posielať peni
 - Ošetrenie chýb pri prevode (nedostatok prostriedkov, neexistujúci príjemca, prevod sám sebe)
 - Endpoint 'Môj zostatok' 
 - Overenie registračných údajov
+- Frontend (registračná stránka, hlavná stránka);
+- Testy pre celý backend
 
 ### Plánovaná funkcionalita
 
-- Frontend (registračná stránka, hlavná stránka);
-- Testy pre celý backend
 - Databáza transakcií
 
 ### Použité technologické oblasti
@@ -98,6 +98,7 @@ Banková aplikácia PieBank umožňuje používateľom jednoducho posielať peni
 1. **Backend FastAPI:** FastAPI je hlavnou súčasťou projektu a slúži ako server na spracovanie akcií v programe.
 2. **Databáza SQLite:** Slúži na ukladanie používateľských účtov a ich bankových účtov, funguje s pomocou frameworku SQLAlchemy.
 3. **Frontend HTML:** Používa sa na vytvorenie prehľadného používateľského rozhrania pre používateľov aplikácie, funguje prostredníctvom Jinja2.
+4. **Testovanie pytest:** Slúži na automatizované testovanie API aplikácie a je súčasťou GitLab CI pipeline.
 
 ## Inštalácia a spustenie
 Na spustenie je potrebné:
@@ -105,13 +106,26 @@ Na spustenie je potrebné:
 - Python 3.14+
 - uv
 
+Pred spustením:
+
 ```bash
 uv sync
 cp .env.example .env
-uv run src/piebank/entrypoint.py
 ```
 
 - Hodnotu SECRET_KEY v súbore .env je potrebné nahradiť vlastnou.
+
+Spustenie servera:
+
+```bash
+uv run src/piebank/entrypoint.py
+```
+
+Spustenie testov:
+
+```bash
+uv run pytest
+```
 
 ## Základné použitie
 
