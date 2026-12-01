@@ -44,7 +44,7 @@ async def user(user: user_dependency_or_none, db: db_dependency, request: Reques
 		pylog.info("An unauthorised user attempted to access '/', redirecting...")
 		return RedirectResponse(url="/login", status_code=303)
 	a_user = db.query(Users).filter(Users.username == user["username"]).first()
-	pylog.info("User: '%s' visited '/'.", user["username"])
+	pylog.info("User: %r visited '/'.", user["username"])
 	cent = a_user.balance
 	euro = cent / 100
 	
@@ -56,38 +56,38 @@ async def transfer(user: user_dependency, db: db_dependency, request: TransferRe
 	request.recipient_username = request.recipient_username.lower()
 	
 	if request.amount <= 0:
-		pylog.warning("User: '%s' tried to send invalid amount '%s' to '%s'. Amount must be greater than 0.", user["username"], request.amount, request.recipient_username)
+		pylog.warning("User: %r tried to send invalid amount %r to %r. Amount must be greater than 0.", user["username"], request.amount, request.recipient_username)
 		raise HTTPException(status_code=400, detail='Amount must be greater than 0')
 		
 	if request.recipient_username == user["username"]:
-		pylog.warning("User: '%s' tried to send money to themselves.", user["username"])
+		pylog.warning("User: %r tried to send money to themselves.", user["username"])
 		raise HTTPException(status_code=409, detail='You cannot send money to yourself')
 	
 	recipient = db.query(Users).filter(Users.username == request.recipient_username).first()
 	if recipient is None:
-		pylog.warning("User: '%s' attempted to transfer to a non-existent user: '%s'.", user["username"], request.recipient_username)
+		pylog.warning("User: %r attempted to transfer to a non-existent user: %r.", user["username"], request.recipient_username)
 		raise HTTPException(status_code=404, detail='User not found')
 	
 	sender = db.query(Users).filter(Users.username == user["username"]).first()
 	if sender is None:
-		pylog.warning("Could not validate user: '%s'.", user["username"])
+		pylog.warning("Could not validate user: %r.", user["username"])
 		raise HTTPException(status_code=401, detail='Could not validate user')
 		
 	if sender.balance < request.amount:
-		pylog.warning("User: '%s' tried to send more than they had.", user["username"])
+		pylog.warning("User: %r tried to send more than they had.", user["username"])
 		raise HTTPException(status_code=400, detail='You don’t have enough money')
 		
 	sender.balance -= request.amount
 	recipient.balance += request.amount
 	
 	db.commit()
-	pylog.info("User: '%s' sent € %s to User '%s'.", sender.username, request.amount / 100, recipient.username)
+	pylog.info("User: %r sent € %s to User %r.", sender.username, request.amount / 100, recipient.username)
 	return {"new balance": sender.balance}
 
 @app.get("/balance")
 async def balance(user: user_dependency, db: db_dependency):
 	a_user = db.query(Users).filter(Users.username == user["username"]).first()
-	pylog.debug("User: '%s' requested balance.", a_user.username)
+	pylog.debug("User: %r requested balance.", a_user.username)
 	return {"balance": a_user.balance, "username": a_user.username}
 
 @app.get("/login", include_in_schema=False)

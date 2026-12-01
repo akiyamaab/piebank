@@ -5,7 +5,7 @@ logging.basicConfig(filename=LOG_PATH,
 					filemode="a",
 					datefmt="%d.%m.%y %H:%M:%S",
 					encoding="utf-8",
-					format="%(asctime)s [%(levelname)s]: %(message)r",
+					format="%(asctime)s [%(levelname)s]: %(message)s",
 				)
 
 pylog = logging.getLogger()
