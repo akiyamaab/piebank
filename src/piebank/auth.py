@@ -80,7 +80,7 @@ def login_for_access_token(
 @auth.post("/logout", status_code=status.HTTP_200_OK)
 def logout(response: Response, user: user_dependency_or_none):
 	if user:
-		pylog.info(f"User '%s' logged out.", user["username"])
+		pylog.info("User '%s' logged out.", user["username"])
 	else:
 		pylog.info("Logout without valid session.")
 	response.delete_cookie("access_token")
