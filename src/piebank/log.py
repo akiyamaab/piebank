@@ -3,7 +3,8 @@ from config import LOG_PATH
 
 logging.basicConfig(filename=LOG_PATH, 
 					filemode="a",
-					datefmt="%m.%d %H:%M:%S",
+					datefmt="%y.%m.%d %H:%M:%S",
+					encoding="utf-8",
 					format="%(asctime)s [%(levelname)s]: %(message)s",
 				)
 
