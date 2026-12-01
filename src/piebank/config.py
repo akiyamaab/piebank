@@ -2,6 +2,7 @@ from pathlib import Path
 import os
 from dotenv import load_dotenv
 
+
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 # Database
@@ -18,3 +19,7 @@ ALGORITHM = 'HS256'
 
 #
 INITIAL_BALANCE = 10000
+
+# Logger
+LOG_NAME = "piebank.log"
+LOG_PATH = os.path.join(BASE_DIR, LOG_NAME)
