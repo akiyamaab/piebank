@@ -40,4 +40,5 @@ htmlcov/
 
 # Other
 database.db
+*.log
 TODO.txt

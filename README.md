@@ -88,6 +88,7 @@ Banková aplikácia PieBank umožňuje používateľom jednoducho posielať peni
 - Overenie registračných údajov
 - Frontend (registračná stránka, hlavná stránka);
 - Testy pre celý backend
+- Logovanie
 
 ### Plánovaná funkcionalita
 
@@ -142,5 +143,6 @@ https://youtu.be/0A_GCXBCNUQ
 https://docs.sqlalchemy.org
 https://youtu.be/wZGCbNpaJK4
 https://www.figma.com
+https://youtu.be/urrfJgHwIJA
 
 Claude - code review
