@@ -13,6 +13,8 @@ from db import get_db
 from schemas import Token, CreateUserRequest
 from config import SECRET_KEY, ALGORITHM
 import re
+from log import pylog
+
 
 auth = APIRouter(
 	prefix='/auth',
@@ -20,7 +22,6 @@ auth = APIRouter(
 )
 
 oauth2_bearer = OAuth2PasswordBearer(tokenUrl='auth/token', auto_error=False)
-	
 
 db_dependency = Annotated[Session, Depends(get_db)]
 
@@ -77,7 +78,11 @@ def login_for_access_token(
 	return {'access_token': token, 'token_type': 'bearer'}
 	
 @auth.post("/logout", status_code=status.HTTP_200_OK)
-def logout(response: Response):
+def logout(response: Response, user: user_dependency_or_none):
+	if user:
+		pylog.info(f"User '%s' logged out.", user["username"])
+	else:
+		pylog.info("Logout without valid session.")
 	response.delete_cookie("access_token")
 	return {"detail": "logged out"}
 	
@@ -122,6 +127,8 @@ async def get_current_user_or_none(
 	except HTTPException:
 		return None
 	return user
+	
+user_dependency_or_none = Annotated[dict | None, Depends(get_current_user_or_none)]
 	
 def check_password_strength(password):
 	error = HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='Password must contain at least one uppercase and lowercase letter, number and special character.')
