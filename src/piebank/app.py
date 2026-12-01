@@ -44,7 +44,7 @@ async def user(user: user_dependency_or_none, db: db_dependency, request: Reques
 		pylog.info("An unauthorised user attempted to access '/', redirecting...")
 		return RedirectResponse(url="/login", status_code=303)
 	a_user = db.query(Users).filter(Users.username == user["username"]).first()
-	pylog.info("User: '%s' visited '/'.", a_user.username)
+	pylog.info("User: '%s' visited '/'.", user["username"])
 	cent = a_user.balance
 	euro = cent / 100
 	
