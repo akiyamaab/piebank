@@ -21,5 +21,5 @@ ALGORITHM = 'HS256'
 INITIAL_BALANCE = 10000
 
 # Logger
-LOG_NAME = "piebank.log"
+LOG_NAME = os.getenv("LOG_NAME", "piebank.log")
 LOG_PATH = os.path.join(BASE_DIR, LOG_NAME)

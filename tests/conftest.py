@@ -1,8 +1,11 @@
+import os
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
+
+os.environ["LOG_NAME"] = "piebank-test.log"
 
 from app import app
 from db import Base, get_db
