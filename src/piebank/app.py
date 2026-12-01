@@ -60,7 +60,7 @@ async def transfer(user: user_dependency, db: db_dependency, request: TransferRe
 		raise HTTPException(status_code=400, detail='Amount must be greater than 0')
 		
 	if request.recipient_username == user["username"]:
-		pylog.warning("User: '%s' tried to send money to themselves. Amount must be greater than 0.", user["username"])
+		pylog.warning("User: '%s' tried to send money to themselves.", user["username"])
 		raise HTTPException(status_code=409, detail='You cannot send money to yourself')
 	
 	recipient = db.query(Users).filter(Users.username == request.recipient_username).first()
