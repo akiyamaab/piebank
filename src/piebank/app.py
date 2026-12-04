@@ -98,6 +98,18 @@ async def balance(user: user_dependency, db: db_dependency):
 	pylog.debug("User: %r requested balance.", a_user.username)
 	return {"balance": a_user.balance, "username": a_user.username}
 
+@app.get("/transactions/sent")
+async def transactions(user: user_dependency, db: db_dependency):
+	transaction = db.query(Transactions).filter(Transactions.sender_username == user["username"]).all()
+	pylog.debug("User: %r requested sent transaction list.", user["username"])
+	return transaction
+
+@app.get("/transactions/received")
+async def transactions(user: user_dependency, db: db_dependency):
+	transaction = db.query(Transactions).filter(Transactions.recipient_username == user["username"]).all()
+	pylog.debug("User: %r requested received transaction list.", user["username"])
+	return transaction
+
 @app.get("/login", include_in_schema=False)
 async def login(request: Request):
 	return public.TemplateResponse(request, "login.html")
