@@ -39,6 +39,18 @@
 	</div>
 	</div>
 </div>
+<table>
+	<thead>
+		<tr>
+			<th>Дата</th>
+			<th>Відправник</th>
+			<th>Отримувач</th>
+			<th>Сума</th>
+		</tr>
+	</thead>
+	<tbody id="tbody"></tbody>
+</table>
+
 {% endblock content %}
 {% block scripts %}
 <script>
@@ -66,6 +78,51 @@
 	}
 	
 	setInterval(refreshBalance, 5000);
+</script>
+<script>	
+	async function fetchJson(url) {
+		const response = await fetch(url);
+		if (!response.ok) throw new Error(url + ' -> HTTP ' + response.status);
+		return await response.json();
+	}
+	
+	async function getTransactions() {
+		try {
+			const [received, sent] = await Promise.all([
+				fetchJson('/transactions/received'),
+				fetchJson('/transactions/sent')
+			]);
+			
+			const all = [...new Map([...received, ...sent].map(t => [t.id, t])).values()]
+			.sort((a, b) => b.id - a.id);
+			
+			renderTransactions(all);
+		} catch (e) {
+			console.log(e);
+		}
+	}
+	
+	function renderTransactions(data) {
+		const tbody = document.getElementById('tbody');
+		tbody.innerHTML = '';
+		
+		data.forEach(item => {
+			const tr = document.createElement('tr');
+			[
+				item.created_at,
+				item.sender_username,
+				item.recipient_username,
+				(item.amount / 100).toFixed(2)
+			].forEach(value => {
+				const td = document.createElement('td');
+				td.textContent = value;
+				tr.appendChild(td);
+			});
+			tbody.appendChild(tr);
+		});
+	}
+	
+	getTransactions();
 </script>
 <script type="module">
 	const logoutBtn = document.getElementById('logoutBtn');
