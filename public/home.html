@@ -121,21 +121,35 @@
 	
 	function renderTransactions(data) {
 		const tbody = document.getElementById('tbody');
+		const me = document.getElementById('user').textContent.substring(1).toLowerCase();
 		tbody.innerHTML = '';
 		
 		data.forEach(item => {
+			const isOutgoing = item.sender_username.toLowerCase() === me;
+			const sign = isOutgoing ? '−' : '+';
 			const tr = document.createElement('tr');
 			[
-				item.created_at,
+				formatDate(item.created_at),
 				item.sender_username,
 				item.recipient_username,
-				(item.amount / 100).toFixed(2)
+				sign + (item.amount / 100).toFixed(2) + ' €'
 			].forEach(value => {
 				const td = document.createElement('td');
 				td.textContent = value;
 				tr.appendChild(td);
 			});
+			tr.lastElementChild.classList.add(isOutgoing ? 'amount-out' : 'amount-in');
 			tbody.appendChild(tr);
+		});
+	}
+	
+	function formatDate(iso) {
+		return new Date(iso + 'Z').toLocaleString('sk-SK', {
+			day: 'numeric',
+			month: 'numeric',
+			year: 'numeric',
+			hour: '2-digit',
+			minute: '2-digit'
 		});
 	}
 	
