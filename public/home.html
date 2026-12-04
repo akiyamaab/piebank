@@ -38,18 +38,27 @@
 		</button>
 	</div>
 	</div>
+	<div class="history">
+		<div class="history-header">
+			<h2>History</h2>
+			<button type="button" id="historyToggle" aria-expanded="true">▾</button>
+		</div>
+		<div class="history-scroll">
+			<table>
+				<thead>
+					<tr>
+						<th>Date</th>
+						<th>From</th>
+						<th>To</th>
+						<th>Amount</th>
+					</tr>
+				</thead>
+				<tbody id="tbody"></tbody>
+			</table>
+		</div>
+	</div>
 </div>
-<table>
-	<thead>
-		<tr>
-			<th>Дата</th>
-			<th>Відправник</th>
-			<th>Отримувач</th>
-			<th>Сума</th>
-		</tr>
-	</thead>
-	<tbody id="tbody"></tbody>
-</table>
+
 
 {% endblock content %}
 {% block scripts %}
@@ -79,7 +88,15 @@
 	
 	setInterval(refreshBalance, 5000);
 </script>
-<script>	
+<script>
+	const historyCard = document.querySelector('.history');
+	const historyToggle = document.getElementById('historyToggle');
+	
+	historyToggle.addEventListener('click', () => {
+		const collapsed = historyCard.classList.toggle('collapsed');
+		historyToggle.setAttribute('aria-expanded', String(!collapsed));
+	});
+	
 	async function fetchJson(url) {
 		const response = await fetch(url);
 		if (!response.ok) throw new Error(url + ' -> HTTP ' + response.status);
