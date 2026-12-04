@@ -7,7 +7,7 @@ from db import engine, SessionLocal
 from typing import Annotated
 from sqlalchemy.orm import Session
 import auth
-from models import Users
+from models import Users, Transactions
 from auth import get_current_user, get_current_user_or_none
 from db import get_db 
 from schemas import TransferRequest
@@ -79,6 +79,14 @@ async def transfer(user: user_dependency, db: db_dependency, request: TransferRe
 		
 	sender.balance -= request.amount
 	recipient.balance += request.amount
+	
+	transaction = Transactions(
+		sender_username=sender.username,
+		recipient_username=recipient.username,
+		amount=request.amount,
+	)
+	
+	db.add(transaction)
 	
 	db.commit()
 	pylog.info("User: %r sent € %s to User %r.", sender.username, request.amount / 100, recipient.username)
