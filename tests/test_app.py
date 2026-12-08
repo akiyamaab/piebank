@@ -157,6 +157,37 @@ def test_send_to_non_existent_user(client):
 	assert get_balance(client) == INITIAL_BALANCE
 	assert send_money(client, "test_user", INITIAL_BALANCE).status_code == 404
 	
+def test_check_transaction_history(client):
+	assert register(client, "test_user", strong_password).status_code == 201
+	assert register_and_login(client, correct_username, strong_password).status_code == 200
+	assert send_money(client, "test_user", INITIAL_BALANCE).status_code == 200
+	response = client.get('/transactions/sent')
+	assert response.status_code == 200
+	data = response.json()
+	assert len(data) == 1
+	entry = data[0]
+	assert entry["sender_username"] == correct_username
+	assert entry["recipient_username"] == "test_user"
+	assert entry["amount"] == INITIAL_BALANCE
+	response = client.get('/transactions/received')
+	assert response.status_code == 200
+	data = response.json()
+	assert len(data) == 0
+	assert login(client, "test_user", strong_password).status_code == 200
+	response = client.get('/transactions/sent')
+	assert response.status_code == 200
+	data = response.json()
+	assert len(data) == 0
+	response = client.get('/transactions/received')
+	assert response.status_code == 200
+	data = response.json()
+	assert len(data) == 1
+	entry = data[0]
+	assert entry["sender_username"] == correct_username
+	assert entry["recipient_username"] == "test_user"
+	assert entry["amount"] == INITIAL_BALANCE
+	
+	
 	
 # –– Additional ––
 
