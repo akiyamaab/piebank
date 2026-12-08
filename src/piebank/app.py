@@ -44,6 +44,8 @@ async def user(user: user_dependency_or_none, db: db_dependency, request: Reques
 		pylog.info("An unauthorised user attempted to access '/', redirecting...")
 		return RedirectResponse(url="/login", status_code=303)
 	a_user = db.query(Users).filter(Users.username == user["username"]).first()
+	if a_user is None:
+		return RedirectResponse(url="/login", status_code=401)
 	pylog.info("User: %r visited '/'.", user["username"])
 	cent = a_user.balance
 	euro = cent / 100
@@ -95,6 +97,8 @@ async def transfer(user: user_dependency, db: db_dependency, request: TransferRe
 @app.get("/balance")
 async def balance(user: user_dependency, db: db_dependency):
 	a_user = db.query(Users).filter(Users.username == user["username"]).first()
+	if a_user is None:
+		raise HTTPException(status_code=401, detail='User does not exist')
 	pylog.debug("User: %r requested balance.", a_user.username)
 	return {"balance": a_user.balance, "username": a_user.username}
 
