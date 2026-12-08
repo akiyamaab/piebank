@@ -7,7 +7,7 @@ from db import engine, SessionLocal
 from typing import Annotated
 from sqlalchemy.orm import Session
 import auth
-from models import Users
+from models import Users, Transactions
 from auth import get_current_user, get_current_user_or_none
 from db import get_db 
 from schemas import TransferRequest
@@ -80,6 +80,14 @@ async def transfer(user: user_dependency, db: db_dependency, request: TransferRe
 	sender.balance -= request.amount
 	recipient.balance += request.amount
 	
+	transaction = Transactions(
+		sender_username=sender.username,
+		recipient_username=recipient.username,
+		amount=request.amount,
+	)
+	
+	db.add(transaction)
+	
 	db.commit()
 	pylog.info("User: %r sent € %s to User %r.", sender.username, request.amount / 100, recipient.username)
 	return {"new balance": sender.balance}
@@ -89,6 +97,18 @@ async def balance(user: user_dependency, db: db_dependency):
 	a_user = db.query(Users).filter(Users.username == user["username"]).first()
 	pylog.debug("User: %r requested balance.", a_user.username)
 	return {"balance": a_user.balance, "username": a_user.username}
+
+@app.get("/transactions/sent")
+async def transactions(user: user_dependency, db: db_dependency):
+	transaction = db.query(Transactions).filter(Transactions.sender_username == user["username"]).all()
+	pylog.debug("User: %r requested sent transaction list.", user["username"])
+	return transaction
+
+@app.get("/transactions/received")
+async def transactions(user: user_dependency, db: db_dependency):
+	transaction = db.query(Transactions).filter(Transactions.recipient_username == user["username"]).all()
+	pylog.debug("User: %r requested received transaction list.", user["username"])
+	return transaction
 
 @app.get("/login", include_in_schema=False)
 async def login(request: Request):

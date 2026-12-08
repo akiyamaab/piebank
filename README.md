@@ -89,10 +89,13 @@ Banková aplikácia PieBank umožňuje používateľom jednoducho posielať peni
 - Frontend (registračná stránka, hlavná stránka);
 - Testy pre celý backend
 - Logovanie
+- Databáza transakcií
 
 ### Plánovaná funkcionalita
 
-- Databáza transakcií
+- Možnosť spravovať účet
+- Možnosť obnoviť zabudnuté heslo
+- Možnosť vyhľadávať ľudí a pridávať ich do zoznamu priateľov
 
 ### Použité technologické oblasti
 
