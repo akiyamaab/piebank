@@ -33,11 +33,6 @@
 			});
 			
 			if (response.ok) {
-				const data = await response.json();
-				
-				// Store token in localStorage
-				localStorage.setItem('access_token', data.access_token);
-				
 				// Show success modal and redirect to home
 				document.getElementById('message').textContent = 'Login successful!';
 				window.location.href = '/';
