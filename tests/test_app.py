@@ -42,10 +42,6 @@ def test_prohibited_characters_in_username(client):
 	assert register(client, "українською", strong_password).status_code == 400
 	assert register(client, "with space", strong_password).status_code == 400
 	assert register(client, "@k!y@m@", strong_password).status_code == 400
-	
-def test_register_invalid_length_password(client):
-	assert register(client, correct_username, "_h0rtpw").status_code == 400
-	assert register(client, correct_username, "very-loooooooong-password").status_code == 400
 
 def test_register_invalid_length_username(client):
 	assert register(client, "12", strong_password).status_code == 400
@@ -61,6 +57,10 @@ def test_login_invalid_username(client):
 	
 
 # –– Password ––
+	
+def test_register_invalid_length_password(client):
+	assert register(client, correct_username, "_h0rtpw").status_code == 400
+	assert register(client, correct_username, "very-loooooooong-password").status_code == 400
 
 def test_prohibited_characters_in_password(client):
 	assert register(client, correct_username, "українською").status_code == 400
