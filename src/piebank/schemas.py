@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, StrictInt
 
 class CreateUserRequest(BaseModel):
 	username: str
@@ -10,4 +10,4 @@ class Token(BaseModel):
 	
 class TransferRequest(BaseModel):
 	recipient_username: str
-	amount: int
+	amount: StrictInt
