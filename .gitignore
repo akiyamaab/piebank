@@ -42,3 +42,4 @@ htmlcov/
 database.db
 *.log
 TODO.txt
+docs/*.pages
