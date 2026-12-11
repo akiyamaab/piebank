@@ -39,7 +39,7 @@ user_dependency_or_none = Annotated[dict | None, Depends(get_current_user_or_non
 
 
 @app.get("/", status_code=status.HTTP_200_OK)
-async def user(user: user_dependency_or_none, db: db_dependency, request: Request):
+def user(user: user_dependency_or_none, db: db_dependency, request: Request):
 	if user is None:
 		pylog.info("An unauthorised user attempted to access '/', redirecting...")
 		return RedirectResponse(url="/login", status_code=303)
@@ -53,7 +53,7 @@ async def user(user: user_dependency_or_none, db: db_dependency, request: Reques
 	return public.TemplateResponse(request, "home.html", context={"euro": f"{euro:.2f}", "username": user["username"]})
 
 @app.post("/transfer")
-async def transfer(user: user_dependency, db: db_dependency, request: TransferRequest):
+def transfer(user: user_dependency, db: db_dependency, request: TransferRequest):
 	user["username"] = user["username"].lower()
 	request.recipient_username = request.recipient_username.lower()
 	
@@ -95,7 +95,7 @@ async def transfer(user: user_dependency, db: db_dependency, request: TransferRe
 	return {"new balance": sender.balance}
 
 @app.get("/balance")
-async def balance(user: user_dependency, db: db_dependency):
+def balance(user: user_dependency, db: db_dependency):
 	a_user = db.query(Users).filter(Users.username == user["username"]).first()
 	if a_user is None:
 		raise HTTPException(status_code=401, detail='User does not exist')
@@ -103,13 +103,13 @@ async def balance(user: user_dependency, db: db_dependency):
 	return {"balance": a_user.balance, "username": a_user.username}
 
 @app.get("/transactions/sent")
-async def transactions(user: user_dependency, db: db_dependency):
+def transactions(user: user_dependency, db: db_dependency):
 	transaction = db.query(Transactions).filter(Transactions.sender_username == user["username"]).all()
 	pylog.debug("User: %r requested sent transaction list.", user["username"])
 	return transaction
 
 @app.get("/transactions/received")
-async def transactions(user: user_dependency, db: db_dependency):
+def transactions(user: user_dependency, db: db_dependency):
 	transaction = db.query(Transactions).filter(Transactions.recipient_username == user["username"]).all()
 	pylog.debug("User: %r requested received transaction list.", user["username"])
 	return transaction
