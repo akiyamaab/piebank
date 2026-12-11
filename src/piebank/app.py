@@ -103,13 +103,13 @@ def balance(user: user_dependency, db: db_dependency):
 	return {"balance": a_user.balance, "username": a_user.username}
 
 @app.get("/transactions/sent")
-def transactions(user: user_dependency, db: db_dependency):
+def transactions_sent(user: user_dependency, db: db_dependency):
 	transaction = db.query(Transactions).filter(Transactions.sender_username == user["username"]).all()
 	pylog.debug("User: %r requested sent transaction list.", user["username"])
 	return transaction
 
 @app.get("/transactions/received")
-def transactions(user: user_dependency, db: db_dependency):
+def transactions_received(user: user_dependency, db: db_dependency):
 	transaction = db.query(Transactions).filter(Transactions.recipient_username == user["username"]).all()
 	pylog.debug("User: %r requested received transaction list.", user["username"])
 	return transaction
