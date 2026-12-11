@@ -154,6 +154,11 @@ def test_send_self(client):
 	assert register_and_login(client, correct_username, strong_password).status_code == 200
 	assert send_money(client, correct_username, 1).status_code == 409
 	
+def test_send_boolean(client):
+	assert register(client, "test_user", strong_password).status_code == 201
+	assert register_and_login(client, correct_username, strong_password).status_code == 200
+	assert send_money(client, "test_user", True).status_code == 422
+	
 def test_send_all_balance(client):
 	assert register(client, "test_user", strong_password).status_code == 201
 	assert register_and_login(client, correct_username, strong_password).status_code == 200
