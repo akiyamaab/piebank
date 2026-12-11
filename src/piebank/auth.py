@@ -96,6 +96,10 @@ def logout(response: Response, user: user_dependency_or_none):
 	
 	
 def authenticate_user(username: str, password: str, db):
+	pw = password.encode("utf-8")
+	if len(pw) > 72:
+		pylog.info("The user entered a password that was too long.")
+		return False
 	user = db.query(Users).filter(Users.username == username).first()
 	if not user:
 		pylog.info("User has entered the wrong username.")
