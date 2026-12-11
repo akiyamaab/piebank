@@ -60,7 +60,18 @@ def test_login_invalid_username(client):
 	
 def test_register_invalid_length_password(client):
 	assert register(client, correct_username, "_h0rtpw").status_code == 400
-	assert register(client, correct_username, "very-loooooooong-password").status_code == 400
+	assert register(client, correct_username, "Very-looooooo0ng-password").status_code == 400
+
+def test_login_too_long_password(client):
+	assert register(client, correct_username, strong_password).status_code == 201
+	assert login(client, correct_username, "a" * 100).status_code == 401
+
+def test_register_weak_password(client):
+	assert register(client, correct_username, "password").status_code == 400
+	assert register(client, correct_username, "Password").status_code == 400
+	assert register(client, correct_username, "Password_").status_code == 400
+	assert register(client, correct_username, "password1").status_code == 400
+	assert register(client, correct_username, "12132_-_11").status_code == 400
 
 def test_prohibited_characters_in_password(client):
 	assert register(client, correct_username, "українською").status_code == 400
