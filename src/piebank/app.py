@@ -45,7 +45,7 @@ async def user(user: user_dependency_or_none, db: db_dependency, request: Reques
 		return RedirectResponse(url="/login", status_code=303)
 	a_user = db.query(Users).filter(Users.username == user["username"]).first()
 	if a_user is None:
-		return RedirectResponse(url="/login", status_code=401)
+		return RedirectResponse(url="/login", status_code=303)
 	pylog.info("User: %r visited '/'.", user["username"])
 	cent = a_user.balance
 	euro = cent / 100
