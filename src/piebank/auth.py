@@ -85,15 +85,6 @@ def login_for_access_token(
 	pylog.info("User %r logged in.", user.username)
 	return {'access_token': token, 'token_type': 'bearer'}
 	
-@auth.post("/logout", status_code=status.HTTP_200_OK)
-def logout(response: Response, user: user_dependency_or_none):
-	if user:
-		pylog.info("User %r logged out.", user["username"])
-	else:
-		pylog.info("Logout without valid session.")
-	response.delete_cookie("access_token")
-	return {"detail": "logged out"}
-	
 	
 def authenticate_user(username: str, password: str, db):
 	pw = password.encode("utf-8")
@@ -149,6 +140,15 @@ async def get_current_user_or_none(
 	return user
 	
 user_dependency_or_none = Annotated[dict | None, Depends(get_current_user_or_none)]
+
+@auth.post("/logout", status_code=status.HTTP_200_OK)
+def logout(response: Response, user: user_dependency_or_none):
+	if user:
+		pylog.info("User %r logged out.", user["username"])
+	else:
+		pylog.info("Logout without valid session.")
+	response.delete_cookie("access_token")
+	return {"detail": "logged out"}
 	
 def check_password_strength(password):
 	error = HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='Password must contain at least one uppercase and lowercase letter, number and special character.')
