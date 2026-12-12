@@ -73,57 +73,67 @@ Odovzdaný projekt môže byť použitý na pedagogický alebo vedecký výskum.
 
 ### Krátky popis
 
-Banková aplikácia PieBank umožňuje používateľom jednoducho posielať peniaze jeden druhému. Stačí len zadať username príjemcu, uviesť sumu a odoslať, a virtuálne peniaze budú u neho. Nie je potrebné si pamätať čísla účtov a kariet, stačí len username.
+PieBank je webová bankovná aplikácia, v ktorej si používatelia posielajú virtuálne peniaze pomocou používateľského mena príjemcu, bez čísel účtov a kariet.
+
+### Autor
+
+Oleksii Brykin
+
+### Čo projekt rieši
+
+Rýchly prevod peňazí medzi používateľmi bez nutnosti zapamätať si číslo účtu. Stačí zadať username príjemcu a sumu.
+
 
 ### Aktuálna funkcionalita
 
-- Spustenie servera, vytvorenie databázy;
-- Vytvorenie používateľského účtu;
-  - Účet sa vytvára so začiatočným zostatkom 100 € a je vyjadrený v centoch (10 000)
-- Prihlásenie do používateľského účtu.
-- Možnosť posielať a prijímať peniaze podľa username príjemcu.
-- Ošetrenie chýb pri registrácii (duplicitné meno);
-- Ošetrenie chýb pri prevode (nedostatok prostriedkov, neexistujúci príjemca, prevod sám sebe)
-- Endpoint 'Môj zostatok' 
-- Overenie registračných údajov
-- Frontend (registračná stránka, hlavná stránka);
-- Testy pre celý backend
-- Logovanie
-- Databáza transakcií
+- Registrácia s validáciou username a hesla (dĺžka, povolené znaky, sila hesla).
+- Prihlásenie a odhlásenie (JWT v HttpOnly cookie).
+- Nový účet má počiatočný zostatok 100 € (10 000 centov).
+- Prevod peňazí podľa username, ošetrenie chýb (neexistujúci príjemca, nedostatok prostriedkov, prevod sebe samému, neplatná suma).
+- Webové rozhranie: zostatok, formulár prevodu, história transakcií.
+- Databáza transakcií (SQLite), logovanie do súboru.
+- Automatizované testy (pytest, pokrytie 88 %) a GitLab CI.
 
 ### Plánovaná funkcionalita
 
-- Možnosť spravovať účet
-- Možnosť obnoviť zabudnuté heslo
-- Možnosť vyhľadávať ľudí a pridávať ich do zoznamu priateľov
+- Správa účtu a obnovenie hesla.
+- Vyhľadávanie používateľov.
+- Migrácie databázy, obmedzenie počtu pokusov o prihlásenie, stránkovanie histórie.
 
 ### Použité technologické oblasti
 
-1. **Backend FastAPI:** FastAPI je hlavnou súčasťou projektu a slúži ako server na spracovanie akcií v programe.
-2. **Databáza SQLite:** Slúži na ukladanie používateľských účtov a ich bankových účtov, funguje s pomocou frameworku SQLAlchemy.
-3. **Frontend HTML:** Používa sa na vytvorenie prehľadného používateľského rozhrania pre používateľov aplikácie, funguje prostredníctvom Jinja2.
-4. **Testovanie pytest:** Slúži na automatizované testovanie API aplikácie a je súčasťou GitLab CI pipeline.
+1. **Web backend (FastAPI, Pydantic):** REST endpointy, validácia vstupov, autentifikácia.
+2. **Databázy (SQLite, SQLAlchemy):** používatelia a história transakcií.
+3. **Používateľské rozhranie (HTML, CSS, JS, Jinja2):** registrácia, prihlásenie, prevody a história.
+4. **Testovanie (pytest):** automatizované testy API, súčasť GitLab CI.
 
-## Inštalácia a spustenie
-Na spustenie je potrebné:
+## Požiadavky
 
 - Python 3.14+
-- uv
+- uv (https://docs.astral.sh/uv/)
 
-Pred spustením:
+## Inštalácia
 
 ```bash
 uv sync
 cp .env.example .env
 ```
 
-- Hodnotu SECRET_KEY v súbore .env je potrebné nahradiť vlastnou.
+## Konfigurácia
 
-Spustenie servera:
+V súbore `.env` nastavte `SECRET_KEY` na vlastný náhodný reťazec
+
+Ďalšie nastavenia (počiatočný zostatok, názov databázy) sú v `src/piebank/config.py`.
+Ak zmeníte modely v `models.py`, zmažte starý `database.db` (migrácie zatiaľ nie sú).
+
+
+## Spustenie
 
 ```bash
 uv run src/piebank/entrypoint.py
 ```
+
+Aplikácia beží na http://localhost:8000.
 
 Spustenie testov:
 
@@ -133,19 +143,34 @@ uv run pytest
 
 ## Základné použitie
 
-Používateľ navštívi webovú stránku aplikácie a zaregistruje sa. Po registrácii automaticky získa virtuálny bankový účet. Následne môže posielať peniaze na účty iných používateľov a prijímať peniaze od iných používateľov na svoj účet.
+1. Otvorte `/register` a vytvorte účet.
+2. Prihláste sa na `/login`.
+3. Na hlavnej stránke zadajte username príjemcu a sumu v eurách a kliknite na Send.
+4. História transakcií sa zobrazuje pod formulárom.
+
+Podrobná technická dokumentácia: `docs/documentation.pdf`.
 
 ## Zdroje a použité nástroje
 
-https://www.geeksforgeeks.org/python/fastapi-tutorial/
-https://youtube.com/playlist?list=PL-osiE80TeTsak-c-QsVeg0YYG_0TeyXI
-https://fastapi.tiangolo.com/
-https://fastapi.tiangolo.com/advanced/custom-response/
-https://youtu.be/SR5NYCdzKkc
-https://youtu.be/0A_GCXBCNUQ
-https://docs.sqlalchemy.org
-https://youtu.be/wZGCbNpaJK4
-https://www.figma.com
-https://youtu.be/urrfJgHwIJA
+Dokumentácia: 
 
-Claude - code review
+- https://www.geeksforgeeks.org/python/fastapi-tutorial/
+- https://fastapi.tiangolo.com/
+- https://docs.sqlalchemy.org
+
+Tutoriály a videá:
+
+- https://youtu.be/SR5NYCdzKkc
+- https://youtu.be/0A_GCXBCNUQ
+- https://youtu.be/wZGCbNpaJK4
+- https://youtu.be/urrfJgHwIJA
+- https://youtube.com/playlist?list=PL-osiE80TeTsak-c-QsVeg0YYG_0TeyXI
+
+Dizajn: 
+
+- Figma 
+- Písmo: Inter (Google Fonts)
+
+**AI nástroje:** Claude (kontrola kódu, hľadanie chýb, pomoc s frontendom, vysvetlenie pojmov).
+
+**Odkaz na videoprezentáciu:** https://youtu.be/RSUCgKxt-UU
